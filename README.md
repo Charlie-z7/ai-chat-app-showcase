@@ -60,6 +60,28 @@ flowchart LR
 
 更细的模块划分见 [`docs/architecture.md`](docs/architecture.md)。
 
+## 核心代码结构
+
+只列最关键的模块，完整源码私有。
+
+```text
+frontend/src/
+  views/ChatView.vue              页面编排
+  components/ChatMessageItem.vue  单条消息 / 流式显示
+  components/ReplyContent.vue     Markdown / 表格 / 公式 / 脚注
+  components/ChatSidebar.vue      对话列表 / 缓存 / 手势
+  composables/useChatSend.js      发送 / SSE 队列 / 重生成
+  api/conversation.js             SSE 解析与请求封装
+
+backend/
+  controllers/chatController.js   HTTP 入口
+  services/deepseek.service.js    chat / chatStream
+  services/chatTurn.service.js    上下文组装 / 落库
+  services/chatContext.service.js 窗口 / system prompt
+  services/compress.service.js    手动 / 自动压缩
+  utils/historyWindow.js          12000 / 8000 块状截断
+```
+
 ## 三个技术亮点
 
 ### 1. 真流式，而不是假打字机

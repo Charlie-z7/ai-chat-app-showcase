@@ -67,11 +67,27 @@ frontend/src/
     replyBlocks.js
 ```
 
+## 一次消息的调用链
+
+```text
+ChatView
+  → useChatSend
+    → api/conversation.sendMessageStream
+      → POST /api/chat/:id/stream
+        → chatController.chatStream
+          → chatTurn.streamChatTurn
+            → chatContext.buildChatSystemPrompt
+            → deepseek.chatStream
+              → SSE delta
+                → useChatSend 40ms 队列
+                  → ChatMessageItem
+```
+
 ## 后端
 
 Controller 只做 HTTP 层，业务在 service：
 
-```
+```text
 backend/
   controllers/
     chatController.js
